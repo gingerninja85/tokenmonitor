@@ -21,6 +21,10 @@ tokenmonitor = "tokenmonitor.server:main"
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
 
+[tool.setuptools.packages.find]
+include = ["tokenmonitor*"]
+exclude = ["assets*", "tests*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
