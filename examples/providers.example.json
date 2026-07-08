@@ -1,0 +1,35 @@
+[
+  {
+    "id": "codex",
+    "name": "OpenAI Codex via Hermes",
+    "provider": "codex_hermes",
+    "auth_path": "~/.hermes/auth.json",
+    "pool": "openai-codex",
+    "label": "device_code"
+  },
+  {
+    "id": "claude",
+    "name": "Claude Platform",
+    "provider": "anthropic_admin",
+    "api_key_env": "ANTHROPIC_ADMIN_API_KEY",
+    "days": 7
+  },
+  {
+    "id": "openrouter",
+    "name": "OpenRouter",
+    "provider": "openrouter_key",
+    "api_key_env": "OPENROUTER_API_KEY"
+  },
+  {
+    "id": "generic-local",
+    "name": "Generic JSON provider",
+    "provider": "generic_json",
+    "url": "http://127.0.0.1:9000/usage.json",
+    "headers": {},
+    "path_map": {
+      "used_percent": "usage.used_percent",
+      "remaining_percent": "usage.remaining_percent",
+      "reset_at": "usage.reset_at"
+    }
+  }
+]

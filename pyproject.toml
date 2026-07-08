@@ -1,0 +1,32 @@
+[project]
+name = "tokenmonitor"
+version = "0.1.0"
+description = "Private local dashboard for AI token, quota, and usage telemetry from Hermes/Codex, Claude, OpenRouter, and generic providers."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "tokenmonitor contributors"}]
+keywords = ["ai", "usage", "tokens", "codex", "claude", "anthropic", "openrouter", "hermes"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+tokenmonitor = "tokenmonitor.server:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

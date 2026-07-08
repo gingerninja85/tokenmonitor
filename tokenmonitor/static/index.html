@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>tokenmonitor Dashboard</title>
+  <link rel="stylesheet" href="/styles.css?v=oss" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">⌁</span>
+          <span>
+            <strong>tokenmonitor</strong>
+            <small>Private local dashboard</small>
+          </span>
+        </div>
+        <div class="top-actions">
+          <span id="refresh-status" class="pill muted">starting…</span>
+          <button id="refresh-now" type="button">Refresh now</button>
+        </div>
+      </nav>
+
+      <section class="hero-grid">
+        <div>
+          <p class="eyebrow">AI quota telemetry</p>
+          <h1>Know when AI providers are getting low before they block you.</h1>
+          <p class="lede">Tracks Codex, Claude, OpenRouter, and generic AI usage telemetry. Tokens and API keys stay server-side.</p>
+        </div>
+        <aside id="status-card" class="status-card loading">
+          <span class="status-orb"></span>
+          <p class="eyebrow">Current state</p>
+          <h2 id="state-label">Loading…</h2>
+          <p id="state-detail">Fetching provider usage safely.</p>
+        </aside>
+      </section>
+    </header>
+
+    <section id="windows" class="account-grid" aria-label="Usage windows"></section>
+
+    <section class="metric-grid">
+      <article class="metric-card">
+        <span class="metric-label">Reset credits</span>
+        <strong id="reset-credits">—</strong>
+        <small>earned manual reset credits available</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Plan</span>
+        <strong id="plan-type">—</strong>
+        <small>Primary credential</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Lifetime tokens</span>
+        <strong id="lifetime-tokens">—</strong>
+        <small>Primary profile stats</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Peak daily tokens</span>
+        <strong id="peak-daily">—</strong>
+        <small>Primary highest daily bucket</small>
+      </article>
+    </section>
+
+    <section class="panel split">
+      <div>
+        <p class="eyebrow">Daily token history</p>
+        <h2>Recent activity</h2>
+        <p>Useful for spotting heavy days and explaining why weekly usage is climbing.</p>
+      </div>
+      <div id="bars" class="bars" aria-label="Daily token usage chart"></div>
+    </section>
+
+    <section class="panel details-panel">
+      <div>
+        <p class="eyebrow">Safe backend bridge</p>
+        <h2>How this dashboard works</h2>
+      </div>
+      <ul class="checks">
+        <li>Reads Hermes auth files and API keys only on the Python backend.</li>
+        <li>Queries provider APIs server-side, including Codex WHAM and Anthropic Admin usage reports when configured.</li>
+        <li>Never sends access tokens, refresh tokens, email, user ID, or account ID to the browser.</li>
+        <li>Refreshes every 60 seconds while open and updates countdowns every second.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span id="last-updated">Never fetched</span>
+      <span>Local first · <code>127.0.0.1:8877</code></span>
+    </footer>
+  </main>
+  <script src="/app.js?v=oss"></script>
+</body>
+</html>
