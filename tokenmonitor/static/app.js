@@ -168,12 +168,51 @@ function render(data) {
   }
 }
 
+function renderChangelog(events) {
+  const root = $('changelog');
+  if (!root) return;
+  root.innerHTML = '';
+  const latest = [...(events || [])].reverse().slice(0, 12);
+  if (!latest.length) {
+    root.innerHTML = '<p class="empty-state">No dips recorded yet. Leave tokenmonitor running; dips will appear after remaining usage decreases between refreshes.</p>';
+    return;
+  }
+  for (const event of latest) {
+    const row = document.createElement('article');
+    row.className = `changelog-item ${event.level || 'ok'}`;
+    const when = event.observed_at ? new Date(event.observed_at).toLocaleString() : 'Unknown time';
+    const delta = typeof event.change_percent === 'number' ? `${event.change_percent}%` : '—';
+    row.innerHTML = `
+      <div>
+        <strong>${event.provider_name || event.provider_id || 'Provider'}</strong>
+        <span>${event.window_name || 'usage window'} · ${when}</span>
+      </div>
+      <div class="change-numbers">
+        <span>${event.previous_remaining_percent ?? '—'}% → ${event.remaining_percent ?? '—'}%</span>
+        <b>${delta}</b>
+      </div>
+    `;
+    root.appendChild(row);
+  }
+}
+
+async function refreshChangelog() {
+  try {
+    const response = await fetch('/api/changelog?limit=50', { cache: 'no-store' });
+    const events = await response.json();
+    renderChangelog(events);
+  } catch (err) {
+    renderChangelog([]);
+  }
+}
+
 async function refresh() {
   $('refresh-status').textContent = 'refreshing…';
   try {
     const response = await fetch('/api/usage', { cache: 'no-store' });
     const data = await response.json();
     render(data);
+    await refreshChangelog();
   } catch (err) {
     render({ ok: false, error: String(err), fetchedAt: new Date().toISOString() });
   }

@@ -21,6 +21,7 @@
         </div>
         <div class="top-actions">
           <span id="refresh-status" class="pill muted">starting…</span>
+          <a class="button-link ghost" href="/api/export.csv">Export CSV</a>
           <button id="refresh-now" type="button">Refresh now</button>
         </div>
       </nav>
@@ -72,6 +73,18 @@
         <p>Useful for spotting heavy days and explaining why weekly usage is climbing.</p>
       </div>
       <div id="bars" class="bars" aria-label="Daily token usage chart"></div>
+    </section>
+
+    <section class="panel changelog-panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Usage changelog</p>
+          <h2>When quota dipped</h2>
+          <p>Every refresh is logged locally with a timestamp. Dips appear here so you can see exactly when remaining usage moved down.</p>
+        </div>
+        <a class="button-link" href="/api/export.csv">Download CSV</a>
+      </div>
+      <div id="changelog" class="changelog-list" aria-label="Usage changelog"></div>
     </section>
 
     <section class="panel details-panel">

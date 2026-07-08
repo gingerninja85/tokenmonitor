@@ -6,4 +6,6 @@ __pycache__/
 .env
 providers.json
 data/*.json
+data/*.jsonl
+data/*.csv
 .DS_Store

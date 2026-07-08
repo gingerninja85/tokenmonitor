@@ -11,6 +11,8 @@ Private local dashboard for AI token, quota, and usage telemetry.
 
 Secrets never go to the browser. The Python backend reads credentials, queries provider APIs, strips sensitive identifiers, and serves sanitized JSON to the local UI.
 
+![tokenmonitor dashboard screenshot](assets/screenshot.png)
+
 ## Quick start
 
 ```bash
@@ -137,6 +139,33 @@ TOKENMONITOR_LOW_WARNING_PERCENT=70
 TOKENMONITOR_CRITICAL_WARNING_PERCENT=88
 ```
 
+## Usage history, changelog, and CSV export
+
+Every successful `/api/usage` refresh appends sanitized window telemetry to:
+
+```text
+data/usage-history.jsonl
+```
+
+The history records only dashboard-safe fields:
+
+```text
+observed_at, provider_id, provider_name, provider_type, window_name,
+used_percent, remaining_percent, level, reset_at
+```
+
+No tokens, emails, provider account IDs, or auth headers are written.
+
+Endpoints:
+
+```text
+/api/history?limit=200      # recent raw samples
+/api/changelog?limit=50     # moments where remaining usage dipped
+/api/export.csv             # Excel-friendly CSV export
+```
+
+The dashboard's **Usage changelog** panel shows when remaining usage decreased, including the exact timestamp, previous remaining percentage, new remaining percentage, and delta. Use **Download CSV** for Excel, Sheets, pandas, or BI tools.
+
 ## Alert script
 
 The repo includes a Hermes cron-friendly Codex alert script:
@@ -185,7 +214,7 @@ PY
 python -m pip install -e '.[dev]'
 python -m pytest -q
 python -m ruff check .
-python -m py_compile tokenmonitor/server.py tokenmonitor/providers.py scripts/codex_usage_imessage_alert.py
+python -m py_compile tokenmonitor/server.py tokenmonitor/providers.py tokenmonitor/history.py scripts/codex_usage_imessage_alert.py
 ```
 
 ## Status
